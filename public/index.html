@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121418">
+  <title>Draft Council — ассистент драфта Dota 2</title>
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Draft Council, главная"><img src="/mark.svg" alt="" width="37" height="37"><span>Draft<span class="brandAccent">Council</span><small>МАСТЕРСКАЯ ДРАФТА</small></span></a>
+  <div class="topRight"><span class="roomInfo" id="room-label">Подключение</span><button id="new-room" class="button secondary">+ Новая комната</button></div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <div>
+      <div class="kicker"><span></span> DOTA 2 / ПОДБОР СОСТАВА</div>
+      <h1>Доска драфта<span>.</span></h1>
+      <p>Соберите команду с учётом ролей, пулов героев и пиков соперника.</p>
+    </div>
+    <div class="introButtons"><button id="scenario-btn" class="button secondary">Сценарии</button><button id="start-run" class="button primary">▶ &nbsp; Оценить драфт</button></div>
+  </section>
+  <nav class="tabs" aria-label="Разделы">
+    <button data-tab="draft" class="active">Драфт</button>
+    <button data-tab="agents">Сеть агентов</button>
+    <button data-tab="history">История прогонов</button>
+  </nav>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div id="loading" class="panel loading">Загружается каталог и комната…</div>
+  <div id="workspace" hidden></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<footer class="footer"><div>Draft Council <span>·</span> Учебный проект по МАС</div><div>Статистика <a href="https://www.opendota.com/" target="_blank" rel="noreferrer">OpenDota ↗</a></div></footer>
+</body>
+</html>
