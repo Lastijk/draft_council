@@ -23,6 +23,17 @@ export function makeCouncilClient(env=process.env, request=fetch){
   };
 }
 
+// The captain may reference menu entries only. Missing slots are filled in rank order.
+export const maxRegret=.015;
+export function selectFinal(candidates,ids,reference,protect=false){
+  const valid=Array.isArray(ids)&&ids.length>0&&ids.every(i=>Number.isInteger(i)&&i>=0&&i<candidates.length);
+  const order=[...new Set([...(valid?ids:[]),...candidates.map((_,i)=>i)])].slice(0,3);
+  const picked=order.map(i=>candidates[i]);
+  const signature=p=>p.picks.map(x=>x.key).join('|');
+  const replaced=protect&&reference.objective-picked[0].objective>maxRegret;
+  return {replaced,plans:replaced?[reference,...picked.filter(p=>signature(p)!==signature(reference))].slice(0,3):picked};
+}
+
 export async function discuss(ctx,client,session){
   const started=performance.now();
   const baseline=arbitrate(ctx,'fair');
@@ -101,12 +112,14 @@ export async function discuss(ctx,client,session){
     const captain=await ask('captain','Ты капитан. Выбери до трёх вариантов из choices с учётом пожеланий и заявок. Ставь лучший первым. Объясни план и риск каждого по одной фразе, до 130 символов. Не перечисляй состав. Не упоминай номера вариантов, они будут переупорядочены. Формат {"message":"вывод","plans":[{"id":0,"strategy":"план","risk":"риск"}]}.',
       {threat,proposals:proposals.map(({role,wish,picks})=>({role,wish,picks})),choices},o=>Array.isArray(o.plans)&&o.plans.length>0&&o.plans.every(x=>Number.isInteger(x?.id)&&choices[x.id]&&clean(x.strategy)&&clean(x.risk)));
     const advice=captain?.obj.plans??[];
-    const order=[...new Set([...advice.map(x=>x.id),...choices.map(x=>x.id)])].slice(0,3);
-    const final=order.map(id=>{
-      const a=advice.find(x=>x.id===id);
-      return {...plans[id],bonus:bonus(plans[id].picks),strategy:clean(a?.strategy),risk:clean(a?.risk)};
+    const selection=selectFinal(plans.slice(0,choices.length),advice.map(x=>x.id),baseline.plan,session.protect);
+    const final=selection.plans.map(plan=>{
+      const a=advice.find(x=>x.id===plans.indexOf(plan));
+      return {...plan,bonus:bonus(plan.picks),strategy:clean(a?.strategy),risk:clean(a?.risk)};
     });
+    stats.protectedPick=selection.replaced;
     session.post('captain',clean(captain?.obj.message)||'Варианты отсортированы по баллу арбитра с учётом полученных заявок.',captain?.model);
+    if(selection.replaced)session.post('captain','Потеря F выше 0,015. Первым показан состав арбитра.','rules');
     selected={...pool,plan:final[0],alternatives:final.slice(1),concessions:final[0].concessions};
     if(!votes.size&&!captain) selected=baseline;
   }else session.post('captain','Нет допустимого состава. Проверьте роли, баны и пороги.','rules');

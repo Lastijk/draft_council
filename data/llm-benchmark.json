@@ -1,0 +1,3822 @@
+{
+ "timestamps": {
+  "1": "2026-12-20T14:48:18.492Z",
+  "6": "2026-12-20T14:47:09.644Z",
+  "7": "2026-12-20T14:48:18.492Z",
+  "18": "2026-12-20T14:48:18.492Z",
+  "35": "2026-12-20T14:47:09.644Z",
+  "44": "2026-12-20T14:48:18.492Z",
+  "74": "2026-12-20T14:48:18.492Z",
+  "99": "2026-12-20T14:48:18.492Z"
+ },
+ "holdout": {
+  "1": [
+   {
+    "hero_id": 86,
+    "games_played": 71,
+    "wins": 38
+   },
+   {
+    "hero_id": 87,
+    "games_played": 53,
+    "wins": 30
+   },
+   {
+    "hero_id": 49,
+    "games_played": 49,
+    "wins": 28
+   },
+   {
+    "hero_id": 11,
+    "games_played": 48,
+    "wins": 26
+   },
+   {
+    "hero_id": 26,
+    "games_played": 43,
+    "wins": 17
+   },
+   {
+    "hero_id": 48,
+    "games_played": 38,
+    "wins": 18
+   },
+   {
+    "hero_id": 129,
+    "games_played": 33,
+    "wins": 20
+   },
+   {
+    "hero_id": 50,
+    "games_played": 28,
+    "wins": 12
+   },
+   {
+    "hero_id": 41,
+    "games_played": 27,
+    "wins": 10
+   },
+   {
+    "hero_id": 5,
+    "games_played": 26,
+    "wins": 8
+   },
+   {
+    "hero_id": 2,
+    "games_played": 25,
+    "wins": 13
+   },
+   {
+    "hero_id": 8,
+    "games_played": 22,
+    "wins": 10
+   },
+   {
+    "hero_id": 13,
+    "games_played": 16,
+    "wins": 7
+   },
+   {
+    "hero_id": 91,
+    "games_played": 8,
+    "wins": 2
+   },
+   {
+    "hero_id": 111,
+    "games_played": 4,
+    "wins": 2
+   }
+  ],
+  "6": [
+   {
+    "hero_id": 11,
+    "games_played": 163,
+    "wins": 86
+   },
+   {
+    "hero_id": 86,
+    "games_played": 133,
+    "wins": 66
+   },
+   {
+    "hero_id": 26,
+    "games_played": 108,
+    "wins": 53
+   },
+   {
+    "hero_id": 2,
+    "games_played": 78,
+    "wins": 37
+   },
+   {
+    "hero_id": 87,
+    "games_played": 70,
+    "wins": 42
+   },
+   {
+    "hero_id": 13,
+    "games_played": 55,
+    "wins": 24
+   },
+   {
+    "hero_id": 48,
+    "games_played": 52,
+    "wins": 26
+   },
+   {
+    "hero_id": 129,
+    "games_played": 51,
+    "wins": 21
+   },
+   {
+    "hero_id": 49,
+    "games_played": 36,
+    "wins": 18
+   },
+   {
+    "hero_id": 8,
+    "games_played": 32,
+    "wins": 18
+   },
+   {
+    "hero_id": 5,
+    "games_played": 28,
+    "wins": 12
+   },
+   {
+    "hero_id": 41,
+    "games_played": 28,
+    "wins": 13
+   },
+   {
+    "hero_id": 91,
+    "games_played": 18,
+    "wins": 8
+   },
+   {
+    "hero_id": 50,
+    "games_played": 17,
+    "wins": 9
+   },
+   {
+    "hero_id": 111,
+    "games_played": 4,
+    "wins": 3
+   }
+  ],
+  "7": [
+   {
+    "hero_id": 86,
+    "games_played": 100,
+    "wins": 48
+   },
+   {
+    "hero_id": 49,
+    "games_played": 82,
+    "wins": 43
+   },
+   {
+    "hero_id": 11,
+    "games_played": 56,
+    "wins": 19
+   },
+   {
+    "hero_id": 50,
+    "games_played": 50,
+    "wins": 31
+   },
+   {
+    "hero_id": 48,
+    "games_played": 47,
+    "wins": 22
+   },
+   {
+    "hero_id": 26,
+    "games_played": 42,
+    "wins": 15
+   },
+   {
+    "hero_id": 129,
+    "games_played": 36,
+    "wins": 16
+   },
+   {
+    "hero_id": 13,
+    "games_played": 33,
+    "wins": 15
+   },
+   {
+    "hero_id": 87,
+    "games_played": 29,
+    "wins": 18
+   },
+   {
+    "hero_id": 2,
+    "games_played": 27,
+    "wins": 18
+   },
+   {
+    "hero_id": 5,
+    "games_played": 22,
+    "wins": 13
+   },
+   {
+    "hero_id": 91,
+    "games_played": 14,
+    "wins": 6
+   },
+   {
+    "hero_id": 41,
+    "games_played": 11,
+    "wins": 11
+   },
+   {
+    "hero_id": 8,
+    "games_played": 10,
+    "wins": 4
+   },
+   {
+    "hero_id": 111,
+    "games_played": 5,
+    "wins": 1
+   }
+  ],
+  "18": [
+   {
+    "hero_id": 86,
+    "games_played": 127,
+    "wins": 65
+   },
+   {
+    "hero_id": 11,
+    "games_played": 116,
+    "wins": 54
+   },
+   {
+    "hero_id": 49,
+    "games_played": 76,
+    "wins": 37
+   },
+   {
+    "hero_id": 48,
+    "games_played": 71,
+    "wins": 33
+   },
+   {
+    "hero_id": 26,
+    "games_played": 68,
+    "wins": 25
+   },
+   {
+    "hero_id": 129,
+    "games_played": 59,
+    "wins": 31
+   },
+   {
+    "hero_id": 87,
+    "games_played": 55,
+    "wins": 24
+   },
+   {
+    "hero_id": 2,
+    "games_played": 52,
+    "wins": 29
+   },
+   {
+    "hero_id": 13,
+    "games_played": 50,
+    "wins": 23
+   },
+   {
+    "hero_id": 5,
+    "games_played": 48,
+    "wins": 28
+   },
+   {
+    "hero_id": 50,
+    "games_played": 36,
+    "wins": 20
+   },
+   {
+    "hero_id": 8,
+    "games_played": 21,
+    "wins": 11
+   },
+   {
+    "hero_id": 41,
+    "games_played": 18,
+    "wins": 10
+   },
+   {
+    "hero_id": 111,
+    "games_played": 15,
+    "wins": 8
+   },
+   {
+    "hero_id": 91,
+    "games_played": 8,
+    "wins": 6
+   }
+  ],
+  "35": [
+   {
+    "hero_id": 11,
+    "games_played": 304,
+    "wins": 172
+   },
+   {
+    "hero_id": 86,
+    "games_played": 196,
+    "wins": 86
+   },
+   {
+    "hero_id": 26,
+    "games_played": 149,
+    "wins": 86
+   },
+   {
+    "hero_id": 48,
+    "games_played": 136,
+    "wins": 62
+   },
+   {
+    "hero_id": 87,
+    "games_played": 131,
+    "wins": 66
+   },
+   {
+    "hero_id": 5,
+    "games_played": 129,
+    "wins": 60
+   },
+   {
+    "hero_id": 49,
+    "games_played": 111,
+    "wins": 57
+   },
+   {
+    "hero_id": 129,
+    "games_played": 109,
+    "wins": 63
+   },
+   {
+    "hero_id": 2,
+    "games_played": 90,
+    "wins": 38
+   },
+   {
+    "hero_id": 8,
+    "games_played": 60,
+    "wins": 38
+   },
+   {
+    "hero_id": 13,
+    "games_played": 40,
+    "wins": 16
+   },
+   {
+    "hero_id": 41,
+    "games_played": 40,
+    "wins": 25
+   },
+   {
+    "hero_id": 50,
+    "games_played": 34,
+    "wins": 15
+   },
+   {
+    "hero_id": 111,
+    "games_played": 19,
+    "wins": 9
+   },
+   {
+    "hero_id": 91,
+    "games_played": 16,
+    "wins": 9
+   }
+  ],
+  "44": [
+   {
+    "hero_id": 86,
+    "games_played": 70,
+    "wins": 26
+   },
+   {
+    "hero_id": 87,
+    "games_played": 66,
+    "wins": 28
+   },
+   {
+    "hero_id": 129,
+    "games_played": 60,
+    "wins": 31
+   },
+   {
+    "hero_id": 11,
+    "games_played": 53,
+    "wins": 23
+   },
+   {
+    "hero_id": 49,
+    "games_played": 53,
+    "wins": 28
+   },
+   {
+    "hero_id": 48,
+    "games_played": 44,
+    "wins": 19
+   },
+   {
+    "hero_id": 26,
+    "games_played": 43,
+    "wins": 20
+   },
+   {
+    "hero_id": 5,
+    "games_played": 36,
+    "wins": 16
+   },
+   {
+    "hero_id": 2,
+    "games_played": 29,
+    "wins": 13
+   },
+   {
+    "hero_id": 8,
+    "games_played": 27,
+    "wins": 14
+   },
+   {
+    "hero_id": 50,
+    "games_played": 16,
+    "wins": 9
+   },
+   {
+    "hero_id": 41,
+    "games_played": 14,
+    "wins": 10
+   },
+   {
+    "hero_id": 13,
+    "games_played": 13,
+    "wins": 6
+   },
+   {
+    "hero_id": 111,
+    "games_played": 7,
+    "wins": 3
+   },
+   {
+    "hero_id": 91,
+    "games_played": 4,
+    "wins": 1
+   }
+  ],
+  "74": [
+   {
+    "hero_id": 11,
+    "games_played": 344,
+    "wins": 166
+   },
+   {
+    "hero_id": 86,
+    "games_played": 278,
+    "wins": 142
+   },
+   {
+    "hero_id": 26,
+    "games_played": 238,
+    "wins": 124
+   },
+   {
+    "hero_id": 87,
+    "games_played": 201,
+    "wins": 110
+   },
+   {
+    "hero_id": 48,
+    "games_played": 155,
+    "wins": 76
+   },
+   {
+    "hero_id": 129,
+    "games_played": 146,
+    "wins": 81
+   },
+   {
+    "hero_id": 2,
+    "games_played": 135,
+    "wins": 70
+   },
+   {
+    "hero_id": 49,
+    "games_played": 119,
+    "wins": 63
+   },
+   {
+    "hero_id": 5,
+    "games_played": 101,
+    "wins": 51
+   },
+   {
+    "hero_id": 13,
+    "games_played": 88,
+    "wins": 43
+   },
+   {
+    "hero_id": 8,
+    "games_played": 56,
+    "wins": 29
+   },
+   {
+    "hero_id": 41,
+    "games_played": 56,
+    "wins": 28
+   },
+   {
+    "hero_id": 50,
+    "games_played": 56,
+    "wins": 32
+   },
+   {
+    "hero_id": 111,
+    "games_played": 33,
+    "wins": 15
+   },
+   {
+    "hero_id": 91,
+    "games_played": 33,
+    "wins": 17
+   }
+  ],
+  "99": [
+   {
+    "hero_id": 86,
+    "games_played": 194,
+    "wins": 86
+   },
+   {
+    "hero_id": 11,
+    "games_played": 152,
+    "wins": 69
+   },
+   {
+    "hero_id": 26,
+    "games_played": 119,
+    "wins": 47
+   },
+   {
+    "hero_id": 87,
+    "games_played": 116,
+    "wins": 50
+   },
+   {
+    "hero_id": 129,
+    "games_played": 105,
+    "wins": 51
+   },
+   {
+    "hero_id": 13,
+    "games_played": 84,
+    "wins": 36
+   },
+   {
+    "hero_id": 48,
+    "games_played": 81,
+    "wins": 38
+   },
+   {
+    "hero_id": 2,
+    "games_played": 76,
+    "wins": 34
+   },
+   {
+    "hero_id": 49,
+    "games_played": 69,
+    "wins": 39
+   },
+   {
+    "hero_id": 41,
+    "games_played": 42,
+    "wins": 23
+   },
+   {
+    "hero_id": 5,
+    "games_played": 38,
+    "wins": 18
+   },
+   {
+    "hero_id": 50,
+    "games_played": 37,
+    "wins": 16
+   },
+   {
+    "hero_id": 8,
+    "games_played": 31,
+    "wins": 16
+   },
+   {
+    "hero_id": 91,
+    "games_played": 22,
+    "wins": 7
+   },
+   {
+    "hero_id": 111,
+    "games_played": 16,
+    "wins": 10
+   }
+  ]
+ },
+ "runs": {
+  "10": {
+   "time": "2026-12-20T14:51:12.861Z",
+   "order": [
+    "129:3|49:2",
+    "129:3|11:2",
+    "13:2|49:3"
+   ],
+   "explained": true,
+   "baselineMs": 0.2793999999994412,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 3,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.126,
+     "minimum": 0.5640000000000001,
+     "objective": 0.5126665302771437,
+     "messages": 4,
+     "messageBytes": 1674,
+     "elapsedMs": 42225.98210000002,
+     "requests": 4,
+     "responses": 4,
+     "tokens": 11087,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Puck (2)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 830
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1988
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2911
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5358
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "11": {
+   "time": "2026-12-20T14:51:30.383Z",
+   "order": [
+    "26:4|86:5",
+    "26:4|50:5",
+    "26:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 3.609199999948032,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 30,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.02400000000000002,
+     "minimum": 0.666,
+     "objective": 0.566142828070765,
+     "messages": 4,
+     "messageBytes": 1525,
+     "elapsedMs": 52257.27549999999,
+     "requests": 4,
+     "responses": 4,
+     "tokens": 13108,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Dazzle (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Lion (4)",
+       "Disruptor (4)",
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1925
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3915
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3009
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4259
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "12": {
+   "time": "2026-12-20T14:51:55.089Z",
+   "order": [
+    "41:1|49:2|129:3|87:4|86:5",
+    "41:1|49:2|129:3|87:4|50:5",
+    "41:1|49:2|129:3|26:4|86:5"
+   ],
+   "explained": true,
+   "baselineMs": 7.027999999991152,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 240,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.04400000000000004,
+     "minimum": 0.646,
+     "objective": 0.5674021508471084,
+     "messages": 9,
+     "messageBytes": 3534,
+     "elapsedMs": 88561.34089999995,
+     "requests": 9,
+     "responses": 9,
+     "tokens": 24458,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Axe (3)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Dragon Knight (3)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Faceless Void (1)",
+       "Luna (1)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "seat3",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)"
+      ]
+     },
+     {
+      "seq": 8,
+      "from": "seat2",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)"
+      ]
+     },
+     {
+      "seq": 9,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1889
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2813
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2496
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2203
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1695
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4737
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2236
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1890
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4499
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "13": {
+   "time": "2026-12-20T14:52:22.642Z",
+   "order": [
+    "8:1|49:2|129:3|87:4|50:5",
+    "8:1|49:2|129:3|87:4|86:5",
+    "41:1|13:2|129:3|87:4|86:5"
+   ],
+   "explained": true,
+   "baselineMs": 18.681299999996554,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 540,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.05800000000000005,
+     "minimum": 0.642,
+     "objective": 0.5710274355257308,
+     "messages": 9,
+     "messageBytes": 2932,
+     "elapsedMs": 69413.03610000003,
+     "requests": 7,
+     "responses": 5,
+     "tokens": 16268,
+     "errors": 2
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 3,
+      "from": "seat1",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Juggernaut (1)",
+       "Faceless Void (1)",
+       "Luna (1)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Axe (3)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat2",
+      "round": 2,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 6,
+      "from": "seat2",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Dragon Knight (2)",
+       "Puck (2)",
+       "Dragon Knight (3)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Io (4)"
+      ]
+     },
+     {
+      "seq": 8,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Dazzle (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 9,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1174
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5493
+     },
+     "finish": "length"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5553
+     },
+     "finish": "length"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3658
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2054
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4412
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4970
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "14": {
+   "time": "2026-12-20T14:53:23.681Z",
+   "order": [
+    "26:4|5:5",
+    "26:4|86:5",
+    "86:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 0.3699000000488013,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 3,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.118,
+     "minimum": 0.5720000000000001,
+     "objective": 0.4588692650257691,
+     "messages": 6,
+     "messageBytes": 2234,
+     "elapsedMs": 54222.7672,
+     "requests": 6,
+     "responses": 6,
+     "tokens": 12174,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat1",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat2",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 974
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2262
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2584
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 870
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1549
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3935
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "15": {
+   "time": "2026-12-20T14:53:32.058Z",
+   "order": [
+    "8:1|129:3|13:2",
+    "8:1|49:3|13:2",
+    "8:1|13:2|2:3"
+   ],
+   "explained": true,
+   "baselineMs": 0.8469000000040978,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 3,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 12,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.11050000000000004,
+     "minimum": 0.5855,
+     "objective": 0.5259100366112589,
+     "messages": 7,
+     "messageBytes": 2814,
+     "elapsedMs": 100565.24059999996,
+     "requests": 7,
+     "responses": 7,
+     "tokens": 23504,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Juggernaut (1)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Mars (3)",
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat1",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Juggernaut (1)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat2",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1668
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2013
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3535
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3328
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3328
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4909
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4723
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "16": {
+   "time": "2026-12-20T14:54:17.908Z",
+   "order": [
+    "26:5|86:4",
+    "86:4|50:5",
+    "86:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 1.169899999978952,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 16,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.0645,
+     "minimum": 0.6295000000000001,
+     "objective": 0.5010586819266911,
+     "messages": 6,
+     "messageBytes": 2388,
+     "elapsedMs": 67817.48550000001,
+     "requests": 6,
+     "responses": 6,
+     "tokens": 20205,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)",
+       "Crystal Maiden (4)",
+       "Dazzle (4)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)",
+       "Lion (4)",
+       "Oracle (4)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat1",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat2",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1053
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3688
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4254
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2336
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4599
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4275
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "17": {
+   "time": "2026-12-20T14:55:12.628Z",
+   "order": [],
+   "explained": false,
+   "baselineMs": 0.2201999999815598,
+   "result": {
+    "metrics": {
+     "rounds": 0,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 0,
+     "variants": 0,
+     "violations": 0,
+     "maxLoss": null,
+     "minimum": null,
+     "objective": null,
+     "messages": 1,
+     "messageBytes": 208,
+     "elapsedMs": 0.5093999999808148,
+     "requests": 0,
+     "responses": 0,
+     "tokens": 0,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "captain",
+      "round": 0,
+      "model": "rules",
+      "picks": []
+     }
+    ]
+   },
+   "calls": []
+  },
+  "18": {
+   "time": "2026-12-20T14:55:12.630Z",
+   "order": [],
+   "explained": false,
+   "baselineMs": 0.2256999999517575,
+   "result": {
+    "metrics": {
+     "rounds": 0,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 0,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 0,
+     "variants": 0,
+     "violations": 0,
+     "maxLoss": null,
+     "minimum": null,
+     "objective": null,
+     "messages": 1,
+     "messageBytes": 208,
+     "elapsedMs": 0.4073999999091029,
+     "requests": 0,
+     "responses": 0,
+     "tokens": 0,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "captain",
+      "round": 0,
+      "model": "rules",
+      "picks": []
+     }
+    ]
+   },
+   "calls": []
+  },
+  "19": {
+   "time": "2026-12-20T14:48:01.828Z",
+   "order": [
+    "8:1|13:2|2:3|87:4|5:5",
+    "8:1|13:2|2:3|87:4|86:5",
+    "8:1|13:2|2:3|86:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 18.025800000000004,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 540,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.04400000000000004,
+     "minimum": 0.646,
+     "objective": 0.5656562562843244,
+     "messages": 7,
+     "messageBytes": 2732,
+     "elapsedMs": 95818.90819999999,
+     "requests": 7,
+     "responses": 7,
+     "tokens": 22199,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Juggernaut (1)",
+       "Faceless Void (1)",
+       "Luna (1)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Mars (3)",
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Axe (3)",
+       "Mars (3)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Io (4)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 901
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1922
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1459
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3365
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4792
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4510
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5250
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "20": {
+   "time": "2026-12-20T14:49:37.653Z",
+   "order": [
+    "41:1|13:2|129:3|86:4|5:5",
+    "41:1|49:2|129:3|87:4|86:5",
+    "41:1|13:2|129:3|87:4|86:5"
+   ],
+   "explained": true,
+   "baselineMs": 26.25239999999758,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 540,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.030000000000000027,
+     "minimum": 0.668,
+     "objective": 0.5670088492088778,
+     "messages": 7,
+     "messageBytes": 2743,
+     "elapsedMs": 54987.0892,
+     "requests": 7,
+     "responses": 7,
+     "tokens": 22022,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Axe (3)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Faceless Void (1)",
+       "Juggernaut (1)",
+       "Luna (1)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Dragon Knight (2)",
+       "Mars (3)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Io (4)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1160
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3770
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3050
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2988
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3272
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3593
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4189
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "21": {
+   "time": "2026-12-20T14:50:32.643Z",
+   "order": [
+    "8:1|49:2|2:3|26:4|5:5",
+    "8:1|49:2|2:3|87:4|5:5",
+    "8:1|49:2|129:3|26:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 18.303799999994226,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 540,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.038000000000000034,
+     "minimum": 0.656,
+     "objective": 0.5689342814281062,
+     "messages": 8,
+     "messageBytes": 2650,
+     "elapsedMs": 94394.66440000001,
+     "requests": 7,
+     "responses": 6,
+     "tokens": 19162,
+     "errors": 1
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Juggernaut (1)",
+       "Faceless Void (1)",
+       "Luna (1)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Axe (3)",
+       "Shadow Fiend (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 2,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 5,
+      "from": "seat2",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Dragon Knight (2)",
+       "Dragon Knight (3)",
+       "Puck (2)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Crystal Maiden (5)",
+       "Dazzle (5)",
+       "Rubick (5)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Lion (4)",
+       "Disruptor (4)",
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 8,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 724
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2195
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5540
+     },
+     "finish": "length"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2089
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3755
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3102
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 7297
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "22": {
+   "time": "2026-12-20T14:52:07.040Z",
+   "order": [
+    "41:1|49:2|2:3|87:4|50:5",
+    "41:1|49:2|2:3|86:4|50:5",
+    "41:1|49:2|129:3|86:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 10.754799999995157,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 240,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.05800000000000005,
+     "minimum": 0.642,
+     "objective": 0.5633927870316133,
+     "messages": 9,
+     "messageBytes": 2972,
+     "elapsedMs": 110357.26580000002,
+     "requests": 7,
+     "responses": 5,
+     "tokens": 15558,
+     "errors": 2
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Faceless Void (1)",
+       "Luna (1)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Axe (3)",
+       "Mars (3)",
+       "Shadow Fiend (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Dragon Knight (2)",
+       "Mars (3)",
+       "Dragon Knight (3)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat4",
+      "round": 2,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 6,
+      "from": "seat4",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "seat5",
+      "round": 2,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 8,
+      "from": "seat5",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Crystal Maiden (5)",
+       "Dazzle (5)",
+       "Crystal Maiden (4)"
+      ]
+     },
+     {
+      "seq": 9,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 977
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2350
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3372
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3498
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5749
+     },
+     "finish": "length"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5739
+     },
+     "finish": "length"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5361
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "23": {
+   "time": "2026-12-20T14:53:57.400Z",
+   "order": [
+    "8:1|13:2|2:3|87:4|5:5",
+    "8:1|13:2|2:3|26:4|5:5",
+    "8:1|13:2|2:3|86:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 7.426800000015646,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 180,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.04400000000000004,
+     "minimum": 0.646,
+     "objective": 0.5656562562843244,
+     "messages": 8,
+     "messageBytes": 2528,
+     "elapsedMs": 68287.8664,
+     "requests": 6,
+     "responses": 5,
+     "tokens": 16598,
+     "errors": 1
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Juggernaut (1)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Axe (3)",
+       "Mars (3)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Mars (3)",
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat4",
+      "round": 2,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 7,
+      "from": "seat4",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 8,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1150
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3792
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2621
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5767
+     },
+     "finish": "length"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2868
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 6167
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "24": {
+   "time": "2026-12-20T14:55:05.691Z",
+   "order": [
+    "86:4|5:5",
+    "26:4|86:5",
+    "86:4|50:5"
+   ],
+   "explained": true,
+   "baselineMs": 1.8372000000090338,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 30,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.030000000000000027,
+     "minimum": 0.67,
+     "objective": 0.5633754234211654,
+     "messages": 6,
+     "messageBytes": 2322,
+     "elapsedMs": 74094.84769999998,
+     "requests": 6,
+     "responses": 6,
+     "tokens": 20787,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Dazzle (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)",
+       "Disruptor (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat1",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1402
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4103
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3266
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3655
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2950
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5411
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "01": {
+   "time": "2026-12-20T14:45:56.270Z",
+   "order": [
+    "41:1|13:2|129:3|87:4|86:5",
+    "41:1|13:2|129:3|86:4|5:5",
+    "8:1|13:2|129:3|87:4|86:5"
+   ],
+   "explained": true,
+   "baselineMs": 19.56450000000001,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 540,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.04400000000000004,
+     "minimum": 0.646,
+     "objective": 0.5658751897809019,
+     "messages": 7,
+     "messageBytes": 2830,
+     "elapsedMs": 104949.6508,
+     "requests": 7,
+     "responses": 7,
+     "tokens": 23177,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Mars (3)",
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Axe (3)",
+       "Shadow Fiend (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Faceless Void (1)",
+       "Juggernaut (1)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Io (4)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1211
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3194
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3252
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3359
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4409
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3995
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3757
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "02": {
+   "time": "2026-12-20T14:45:56.311Z",
+   "order": [
+    "26:4|86:5",
+    "86:4|5:5",
+    "26:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 0.4988999999999919,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 3,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.04600000000000004,
+     "minimum": 0.654,
+     "objective": 0.5099461819266911,
+     "messages": 4,
+     "messageBytes": 1461,
+     "elapsedMs": 56889.2238,
+     "requests": 4,
+     "responses": 4,
+     "tokens": 11908,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Lion (4)",
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1433
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2392
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2886
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5197
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "03": {
+   "time": "2026-12-20T14:46:53.232Z",
+   "order": [
+    "13:2",
+    "49:2"
+   ],
+   "explained": true,
+   "baselineMs": 0.9504000000015367,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 0,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 2,
+     "variants": 2,
+     "violations": 0,
+     "maxLoss": 0,
+     "minimum": 0.6880000000000001,
+     "objective": 0.5748382461415427,
+     "messages": 3,
+     "messageBytes": 1069,
+     "elapsedMs": 32679.1814,
+     "requests": 3,
+     "responses": 3,
+     "tokens": 6701,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 738
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2763
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3200
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "04": {
+   "time": "2026-12-20T14:47:25.914Z",
+   "order": [
+    "13:2|49:3",
+    "129:3|49:2",
+    "129:3|11:2"
+   ],
+   "explained": true,
+   "baselineMs": 0.36939999999594875,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 3,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.1785,
+     "minimum": 0.5115000000000001,
+     "objective": 0.4880165372745474,
+     "messages": 6,
+     "messageBytes": 2287,
+     "elapsedMs": 82446.3263,
+     "requests": 6,
+     "responses": 6,
+     "tokens": 17615,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Mars (3)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Dragon Knight (2)",
+       "Shadow Fiend (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat1",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 810
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1255
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4450
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5349
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1311
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4440
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "05": {
+   "time": "2026-12-20T14:47:41.256Z",
+   "order": [
+    "26:4|86:5",
+    "87:4|86:5",
+    "86:4|5:5"
+   ],
+   "explained": false,
+   "baselineMs": 2.6732000000047265,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 30,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.02400000000000002,
+     "minimum": 0.666,
+     "objective": 0.566142828070765,
+     "messages": 6,
+     "messageBytes": 1699,
+     "elapsedMs": 86760.46700000002,
+     "requests": 4,
+     "responses": 2,
+     "tokens": 5430,
+     "errors": 2
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 3,
+      "from": "seat1",
+      "round": 2,
+      "model": "rules",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "captain",
+      "round": 4,
+      "model": "error",
+      "picks": []
+     },
+     {
+      "seq": 6,
+      "from": "captain",
+      "round": 4,
+      "model": "rules",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 970
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5779
+     },
+     "finish": "length"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4460
+     },
+     "finish": "stop"
+    },
+    {
+     "error": "TimeoutError",
+     "usage": {}
+    }
+   ]
+  },
+  "06": {
+   "time": "2026-12-20T14:48:48.363Z",
+   "order": [
+    "48:1|49:2|129:3|87:4|86:5",
+    "48:1|49:2|129:3|86:4|5:5",
+    "41:1|49:2|129:3|87:4|86:5"
+   ],
+   "explained": true,
+   "baselineMs": 8.582999999984168,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 240,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.04400000000000004,
+     "minimum": 0.64,
+     "objective": 0.5623671107402204,
+     "messages": 7,
+     "messageBytes": 2856,
+     "elapsedMs": 86448.04570000002,
+     "requests": 7,
+     "responses": 7,
+     "tokens": 23221,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Luna (1)",
+       "Faceless Void (1)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Dragon Knight (2)",
+       "Mars (3)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Axe (3)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1075
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1582
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4581
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2623
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3681
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4972
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4707
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "07": {
+   "time": "2026-12-20T14:49:08.019Z",
+   "order": [
+    "8:1|13:2|129:3|87:4|86:5",
+    "8:1|13:2|129:3|87:4|5:5",
+    "8:1|13:2|129:3|86:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 14.896100000012666,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 540,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.04400000000000004,
+     "minimum": 0.646,
+     "objective": 0.5644417639931895,
+     "messages": 7,
+     "messageBytes": 2995,
+     "elapsedMs": 69368.2826,
+     "requests": 7,
+     "responses": 7,
+     "tokens": 24954,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat3",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Mars (3)",
+       "Axe (3)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Puck (2)",
+       "Mars (3)",
+       "Dragon Knight (2)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Juggernaut (1)",
+       "Faceless Void (1)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat5",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)",
+       "Dazzle (5)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "seat4",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Disruptor (4)",
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 7,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 832
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3341
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3293
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 4053
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5035
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3179
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5221
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "08": {
+   "time": "2026-12-20T14:50:14.812Z",
+   "order": [
+    "86:4|5:5",
+    "26:4|86:5",
+    "26:4|5:5"
+   ],
+   "explained": true,
+   "baselineMs": 0.2497000000148546,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 1,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 3,
+     "variants": 3,
+     "violations": 0,
+     "maxLoss": 0.118,
+     "minimum": 0.5720000000000001,
+     "objective": 0.49495267030269163,
+     "messages": 6,
+     "messageBytes": 2293,
+     "elapsedMs": 75561.80620000002,
+     "requests": 6,
+     "responses": 6,
+     "tokens": 12394,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)",
+       "Lion (4)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "seat2",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 4,
+      "from": "seat1",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (4)"
+      ]
+     },
+     {
+      "seq": 5,
+      "from": "seat2",
+      "round": 3,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Rubick (5)",
+       "Crystal Maiden (5)"
+      ]
+     },
+     {
+      "seq": 6,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 782
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1511
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 1596
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 990
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3555
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 3960
+     },
+     "finish": "stop"
+    }
+   ]
+  },
+  "09": {
+   "time": "2026-12-20T14:50:17.389Z",
+   "order": [
+    "49:2",
+    "13:2"
+   ],
+   "explained": true,
+   "baselineMs": 0.15919999999459833,
+   "result": {
+    "metrics": {
+     "rounds": 4,
+     "rejected": 0,
+     "fallbacks": 0,
+     "conflicts": 0,
+     "timeouts": 0,
+     "weight": 0.25,
+     "examined": 2,
+     "variants": 2,
+     "violations": 0,
+     "maxLoss": 0.02400000000000002,
+     "minimum": 0.664,
+     "objective": 0.5692331812518867,
+     "messages": 3,
+     "messageBytes": 1012,
+     "elapsedMs": 55469.1299,
+     "requests": 3,
+     "responses": 3,
+     "tokens": 8916,
+     "errors": 0
+    },
+    "trace": [
+     {
+      "seq": 1,
+      "from": "analyst",
+      "round": 1,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     },
+     {
+      "seq": 2,
+      "from": "seat1",
+      "round": 2,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": [
+       "Dragon Knight (2)",
+       "Puck (2)"
+      ]
+     },
+     {
+      "seq": 3,
+      "from": "captain",
+      "round": 4,
+      "model": "upstage/solar-mini-4-5-free",
+      "picks": []
+     }
+    ]
+   },
+   "calls": [
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 924
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 2586
+     },
+     "finish": "stop"
+    },
+    {
+     "status": 200,
+     "model": "upstage/solar-mini-4-5-free",
+     "usage": {
+      "total_tokens": 5406
+     },
+     "finish": "stop"
+    }
+   ]
+  }
+ }
+}

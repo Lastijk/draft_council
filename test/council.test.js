@@ -5,7 +5,7 @@ import {once} from 'node:events';
 import {sample} from '../src/scenarios.js';
 import {cleanBoard,prepare,isLegal} from '../src/domain.js';
 import {baseCatalog} from '../src/catalog.js';
-import {discuss,makeCouncilClient,discussion} from '../src/council.js';
+import {discuss,makeCouncilClient,discussion,selectFinal} from '../src/council.js';
 import {createApp} from '../src/server.js';
 
 const meta=JSON.parse(readFileSync(new URL('../data/meta.json',import.meta.url)));
@@ -75,4 +75,16 @@ test('owner can intervene and cancel, interrupted runs are not saved',async t=>{
   await send('/council',{cancel:true});
   assert.equal((await pending).status,409);
   assert.equal((await (await send('')).json()).summaries.length,0);
+});
+
+test('captain guard restores the top formula pick only outside the permitted loss',()=>{
+  const plan=(key,objective)=>({picks:[{key}],objective});
+  const base=plan('A',.6),b=plan('B',.59),c=plan('C',.55),d=plan('D',.54);
+  const menu=[b,c,d];
+  for(const ids of [null,[],[99],[0,0],[0]]){
+    assert.deepEqual(selectFinal(menu,ids,base,true),{plans:menu,replaced:false});
+  }
+  assert.deepEqual(selectFinal(menu,[1],base,false).plans,[c,b,d]);
+  assert.deepEqual(selectFinal(menu,[1],base,true),{plans:[base,c,b],replaced:true});
+  assert.deepEqual(selectFinal([c,base,b],[0,1,2],base,true).plans,[base,c,b]);
 });

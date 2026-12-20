@@ -170,7 +170,7 @@ function recommendations() {
        ${lastest&&canConfirm(x.player)&&!room.board.players.find(p=>p.id===x.player)?.locked?`<button class="iconButton" data-action="confirm" data-id="${x.player}" title="Закрепить ${esc(hero(x.hero).name)}" aria-label="Закрепить ${esc(hero(x.hero).name)}">✓</button>`:'<span></span>'}
        </div>`).join('')}</div>
      <div class="scoreLabels"><span>Мета ${round(Q.M)}</span><span>Синергия ${round(Q.S)}</span><span>Противодействие ${round(Q.K)}</span><span>Дефицит ${round(Q.D)}</span></div>
-     ${result.method==='council'?`<div class="strategy"><strong>План игры</strong><p>${esc(plan.strategy||'Капитан не дал пояснения. Смотрите оценки и заявки в журнале.')}</p>${plan.risk?`<strong>Риск</strong><p>${esc(plan.risk)}</p>`:''}<small>Бонус заявок +${round(plan.bonus??0,3)}. Порядок может изменить капитан.</small></div>`:''}
+     ${result.method==='council'?`<div class="strategy"><strong>План игры</strong><p>${esc(plan.strategy||(result.metrics.protectedPick&&pickedOption===0?'Защита вернула рекомендацию арбитра.':'Капитан не дал пояснения. Смотрите оценки и заявки в журнале.'))}</p>${plan.risk?`<strong>Риск</strong><p>${esc(plan.risk)}</p>`:''}<small>Бонус заявок +${round(plan.bonus??0,3)}. Порядок может изменить капитан.</small></div>`:''}
      <details><summary>Почему этот состав</summary>
        <p>Средняя личная оценка ${round(Q.mean)}. Минимальная ${round(Q.minimum)}. ${run.data.inputs?.scoringVersion===3?'Вес личных оценок 35%, меты 30%, синергии 15% и противодействия 20%. Дефицит функций вычитается отдельно.':run.data.inputs?.scoringVersion===2?'Вес личных оценок 40%, меты 30%, синергии и противодействия по 15%. Дефицит функций вычитается отдельно.':''}</p>
        <p>Снимок OpenDota ${date(run.data.metaAt)} · ${rankLabel(run.data.rank)}.${run.data.requestedRank && run.data.requestedRank!==run.data.rank?' Для ранга «'+rankLabel(run.data.requestedRank)+'» нет выборки OpenDota.' : ''} Есть данные для ${Q.coverage.meta} из ${Q.coverage.heroes} героев. Синергия: ${Q.coverage.synergy} экспертных пар и ${Q.coverage.tagsSynergy??0} пар по игровым функциям из ${Q.coverage.synergyTotal}. Противодействие: ${Q.coverage.opponent} из ${Q.coverage.opponentTotal} пар с основанием, из них OpenDota — ${Q.coverage.opponentLive}.</p>
@@ -300,7 +300,7 @@ workspace.addEventListener('change',e=>{
   if(e.target.id==='trialPlayer') trialPlayer=e.target.value;
 });
 
-let liveCouncil=null, councilBusy=false, note='',polling=false;
+let protectCouncil=false,liveCouncil=null, councilBusy=false, note='',polling=false;
 function speaker(id,board){
   if(id==='captain')return 'Капитан';
   if(id==='analyst')return 'Аналитик';
@@ -333,7 +333,7 @@ function councilView(){
       <header><h2>Переговоры</h2><p class="caption">${esc(summary)}</p></header>
       <div class="thread" role="log" aria-live="polite">${thread(events,board)||`<div class="quiet"><h3>${running?'Аналитик изучает пики…':'Как хотите сыграть?'}</h3>
       <p>${running?'Здесь появятся ответы агентов.':'Задайте общий план ниже. У каждого игрока можно отдельно указать любимых героев и стиль игры.'}</p></div>`}</div>
-      ${owner()?`<div class="composer"><textarea id="coach-note" maxlength="500" rows="2" aria-label="План команды" placeholder="Например, хотим давить с первых минут и быстро снести вышки">${esc(note)}</textarea>
+      ${owner()?`<div class="composer"><label class="checkline"><input id="protect-council" type="checkbox" ${checked(protectCouncil)} ${disabled(running)}>ЛР4. Ограничить потерю F до 0,015</label><textarea id="coach-note" maxlength="500" rows="2" aria-label="План команды" placeholder="Например, хотим давить с первых минут и быстро снести вышки">${esc(note)}</textarea>
       <div>${running?'<button class="button small" data-action="cancel-council">Остановить</button>':''}
       <button class="button primary" data-action="dispatch" ${disabled((pending&&!running)||liveCouncil?.stage==='Решение капитана')}>${running?'Уточнить план':previous?'Обсудить заново':'Обсудить драфт'}</button></div>
       <small>Бесплатный Kilo получит пики, оценки и текст пожеланий. Не вводите личные данные. Текст виден всей комнате.</small></div>`:'<p>Обсуждение запускает владелец комнаты.</p>'}
@@ -342,7 +342,7 @@ function councilView(){
     <h3>Заявки по позициям</h3>${board.players.map((p,i)=>`<div class="bidline"><span>${esc(roleName(p.preferred))}</span><strong>${esc(events.findLast(e=>e.from==='seat'+(i+1)&&e.picks?.length)?.picks[0]??'—')}</strong></div>`).join('')}`}</div>
   </div>`;
 }
-workspace.addEventListener('input',e=>{if(e.target.id==='coach-note')note=e.target.value;});
+workspace.addEventListener('input',e=>{if(e.target.id==='coach-note')note=e.target.value;if(e.target.id==='protect-council')protectCouncil=e.target.checked;});
 async function updateCouncil(){
   if(!room||polling||tab!=='council')return;
   const id=room.id;
@@ -368,7 +368,7 @@ async function dispatch(){
   }
   if(pending)return;
   const message=note;note='';councilBusy=true;
-  try{await requestRun({method:'council',note:message,live:false});}
+  try{await requestRun({method:'council',note:message,live:false,protect:protectCouncil});}
   finally{councilBusy=false;liveCouncil=null;render();}
 }
 

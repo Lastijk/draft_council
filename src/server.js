@@ -203,6 +203,7 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
         const session=council?discussion(body.note):null;
         if(session){
           settings.llm=true; settings.live=false; settings.fault='none';
+          session.protect=settings.protect=body.protect===true;
           session.revision=first.revision;
           sessions.set(roomId,session);
         }
