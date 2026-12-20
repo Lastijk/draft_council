@@ -1,3 +1,4 @@
+import {arbitrate,comparisons,trials} from './arbitration.js';
 import { createServer } from 'node:http';
 import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -169,9 +170,11 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
         checkedRevision(body,first);
         if (busy.has(roomId)) fail(409,'Для этой комнаты уже идёт расчёт.');
         const method=body.method ?? 'compare';
-        if (![...modes,'compare'].includes(method)) fail(400,'Неизвестный способ подбора.');
-        const fault=body.fault ?? 'none';
-        if (!faults.includes(fault)) fail(400,'Неизвестный тип сбоя.');
+        const study=typeof method==='string' && Object.hasOwn(comparisons,method);
+        if (!study && ![...modes,'compare'].includes(method)) fail(400,'Неизвестный способ подбора.');
+        const fault=method==='lab3'?'none':body.fault ?? 'none';
+        if (!(method==='lab4'?trials:faults).includes(fault)) fail(400,'Неизвестный тип сбоя.');
+        if (study && body.llm===true) fail(400,'Эксперименты проводятся без LLM.');
         if (body.llm===true && !guide) fail(400,'Языковая модель не подключена.');
         const faultPlayer=body.faultPlayer ?? first.board.players[0].id;
         if (!first.board.players.some(p=>p.id===faultPlayer)) fail(400,'Игрок для сбоя не найден.');
@@ -182,9 +185,9 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
           const startedAt=new Date().toISOString();
           const actual=settings.live ? await provider.matchups(first.board.enemies,frozenCatalog) : {byHero:{},warnings:[]};
           const ctx=prepare(first.board,frozenCatalog,frozenMeta,actual.byHero);
-          const modeList=method==='compare' ? modes : [method];
+          const modeList=study?comparisons[method]:method==='compare' ? modes : [method];
           const results=[];
-          for (const m of modeList) results.push(await run(ctx,m,{...settings,revision:first.revision,guide:settings.llm ? guide : null}));
+          for (const m of modeList) results.push(study?arbitrate(ctx,m,{...settings,revision:first.revision}):await run(ctx,m,{...settings,revision:first.revision,guide:settings.llm ? guide : null}));
           const involved=new Set([...first.board.enemies,...first.board.allies.map(x=>x.hero),...Object.values(ctx.lists).flatMap(xs=>xs.map(x=>x.hero))]);
           const payload={id:createId(), revision:first.revision, startedAt, settings, snapshot:first.board,
             data:{metaSource:ctx.metaSource,metaAt:ctx.metaAt,unavailableMatchups:actual.warnings,

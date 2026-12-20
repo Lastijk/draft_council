@@ -28,4 +28,25 @@ export const scenarios = [
   {id:'condition',title:'Уступка с условием',description:'Первый игрок согласен сменить позицию, если состав умеет спасать союзников.',board:{...base,players:[{...mid[0],tradeNeed:'save'},mid[1]],allies:[{hero:111,role:5}]}},
   {id:'no-pool',title:'Открытый пул',description:'Кандидаты строятся из всего каталога.',board:{...base,players:[{...team[1],pool:[],comfort:{}}],allies:[]}},
 ];
+export const lab2Scenarios = [...scenarios];
+scenarios.push(
+  {id:'veto',title:'Уступка без спасения',description:'Спор за мид. Первому игроку нужна страховка при смене позиции, но в составе нет спасения.',
+    board:{...base,players:[{...mid[0],tradeNeed:'save'},mid[1]]}},
+  {id:'shared',title:'Цена уступки',description:'Оба игрока хотят Rubick. У одного игрока почти равноценная замена, у другого заметно хуже.',
+    board:{...base,players:[
+      p('p1','Игрок 1',4,[4],[86,26],[1,.77]),
+      p('p2','Игрок 2',5,[5],[86,5],[.95,.36]),
+    ]}},
+  {id:'triangle',title:'Три претендента',description:'Трое хотят играть в центре. Чтобы собрать команду, двоим придётся сменить позицию.',
+    board:{...base,players:[
+      p('p1','Игрок 1',2,[1,2],[13,8,11],[.98,.69,.74]),
+      p('p2','Игрок 2',2,[2,3],[13,129,49],[.99,.92,.6]),
+      p('p3','Игрок 3',2,[1,2,3],[13,41,2],[1,.32,.5]),
+    ]}},
+  {id:'duo',title:'Одна позиция на двоих',description:'Два саппорта претендуют на четвёртую позицию. Оба готовы сменить героя и роль.',
+    board:{...base,players:[
+      p('p1','Игрок 1',4,[4,5],[86,26,111],[.97,.91,.7]),
+      p('p2','Игрок 2',4,[4,5],[86,5,50],[1,.62,.45]),
+    ]}},
+);
 export const sample = id=>structuredClone(scenarios.find(s=>s.id===id)?.board ?? scenarios[0].board);
