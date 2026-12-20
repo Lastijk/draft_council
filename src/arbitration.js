@@ -128,7 +128,7 @@ export function arbitrate(ctx, method, settings={}) {
   const loss=picks=>Math.max(...picks.map(c=>best.get(c.player)-c.personal.value));
   const allowed=picks=>satisfied(picks,ctx,agents);
   const focus=ctx.board.players.find(p=>!p.locked)?.id;
-  const result=search(ctx,received,allowed,3,focus,(score,picks)=>score.Q-weight*loss(picks));
+  const result=search(ctx,received,allowed,settings.limit??3,focus,(score,picks)=>score.Q-weight*loss(picks)+(settings.bonus?.(picks)??0));
   const variants=result.plan ? [result.plan,...result.alternatives] : [];
   metrics.examined=result.visited;
   metrics.variants=variants.length;

@@ -1,0 +1,64 @@
+/* Hallmark | shape: app screen | Draft Council | existing system | audience: Dota players */
+/* Critique: Keep the live transcript central and separate recommendations from requests. */
+:root {
+  --council-font: "Segoe UI", Arial, sans-serif;
+  --council-line: #383d48;
+  --council-paper: #16191e;
+  --council-neutral: #b7bfcc;
+  --council-focus: #ddff96;
+  --council-base: #101216;
+  --council-paper-alt: #1d2128;
+}
+html,body{overflow-x:clip}
+body{background:var(--council-base);font-family:var(--council-font)}
+:focus-visible{outline:2px solid var(--council-focus);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.brand small,.caption,.kicker,.tag,.compare th{letter-spacing:normal;text-transform:none}
+.tabs.council-open{padding-top:24px}
+.council{display:grid;grid-template-columns: minmax(180px, .7fr) minmax(0,1.65fr) minmax(0,1.18fr);min-height:570px;border-block:1px solid var(--council-line);background:var(--council-paper);margin-bottom:20px;line-height:1.45}
+.council>*{min-width:0;overflow-wrap:anywhere}
+.council h2{font-size:18px;margin:0 0 8px}
+.council h3{font-size:16px;margin:20px 0 8px}
+.council p{margin:4px 0 8px}
+.roster,.outcome{padding:20px}
+.roster button[data-id]{display:grid;grid-template-columns:28px minmax(0,1fr);background:none;width:100%;border:0;border-bottom:1px solid var(--council-line);padding:12px 0;text-align:left;gap:4px}
+.roster button[data-id]:hover{background:var(--council-paper-alt)}
+.roster button span{grid-row:span 2;color:var(--council-neutral);font-variant-numeric:tabular-nums}
+.council small,.quiet p,.bidline span{color:var(--council-neutral);font-size:13px}
+.opponents{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.conversation{display:flex;flex-direction:column;border-inline:1px solid var(--council-line);background:var(--council-base)}
+.conversation header,.composer{padding:16px 20px}
+.conversation header{border-bottom:1px solid var(--council-line)}
+.thread{flex:1 1 310px;min-height:280px;max-height:58vh;overflow-y:auto;padding:0 20px;scrollbar-color:var(--council-line) var(--council-base)}
+.quiet{margin:64px auto 0;max-width:320px;text-align:center}
+.speech{padding:16px 0;border-bottom:1px solid var(--council-line)}
+.speech small{display:block;font-size:12px}
+.speech b{font-weight:500;color:var(--council-focus);font-size:13px}
+.speech[data-source=error] strong{color:var(--amber)}
+.composer{border-top:1px solid var(--council-line)}
+.composer textarea,#wish{resize:vertical;display:block;width:100%;font:inherit;padding:12px;background:var(--council-paper-alt);border:1px solid var(--council-line);color:var(--ink);border-radius:8px}
+.composer>div{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0}
+.composer small{display:block;font-size:12px}
+.bidline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--council-line)}
+.outcome .scorePanel{border:0;background:none;padding:0}
+.outcome .sectionHead{flex-wrap:wrap}
+.strategy{border-block:1px solid var(--council-line);padding:12px 0;margin:12px 0}
+@media(max-width:1100px){
+  .council{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .roster{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px}
+  .roster button[data-id]{width:auto;flex:1 1 110px;padding:8px;grid-template-columns:15px minmax(0,1fr)}
+  .roster small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .roster h2,.roster h3,.opponents{margin:0}
+}
+@media(max-width:800px){
+  .council{grid-template-columns:minmax(0,1fr)}
+  .conversation{grid-row:1;border:0}
+  .outcome{grid-row:2}
+  .roster{grid-row:3}
+  .conversation header,.composer,.outcome{padding:12px}
+  .thread{padding:0 12px;flex-basis:245px;min-height:180px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none;animation:none}}
+
+
+.council button:active{background:var(--council-neutral);color:var(--council-base)}

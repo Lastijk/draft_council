@@ -7,17 +7,18 @@
   <title>Draft Council — ассистент драфта Dota 2</title>
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/council.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/" aria-label="Draft Council, главная"><img src="/mark.svg" alt="" width="37" height="37"><span>Draft<span class="brandAccent">Council</span><small>МАСТЕРСКАЯ ДРАФТА</small></span></a>
+  <a class="brand" href="/" aria-label="Draft Council, главная"><img src="/mark.svg" alt="" width="37" height="37"><span>Draft<span class="brandAccent">Council</span><small>Драфт Dota 2</small></span></a>
   <div class="topRight"><span class="roomInfo" id="room-label">Подключение</span><button id="new-room" class="button secondary">+ Новая комната</button></div>
 </header>
-<main class="shell">
+<main class="shell"><noscript>Для расчёта драфта включите JavaScript.</noscript>
   <section class="intro">
     <div>
-      <div class="kicker"><span></span> DOTA 2 / ПОДБОР СОСТАВА</div>
+
       <h1>Доска драфта<span>.</span></h1>
       <p>Соберите команду с учётом ролей, пулов героев и пиков соперника.</p>
     </div>
@@ -25,6 +26,7 @@
   </section>
   <nav class="tabs" aria-label="Разделы">
     <button data-tab="draft" class="active">Драфт</button>
+    <button data-tab="council">Совет агентов</button>
     <button data-tab="agents">Сеть агентов</button>
     <button data-tab="labs">Эксперименты</button>
     <button data-tab="history">История прогонов</button>

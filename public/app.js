@@ -3,10 +3,10 @@ const $$=(selector,parent=document)=>[...parent.querySelectorAll(selector)];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const round=(n,d=2)=>Number(n).toFixed(d).replace('.',',');
 const date=(s,withTime=false)=>s ? new Date(s).toLocaleString('ru-RU',withTime ? {dateStyle:'short',timeStyle:'short'} : {dateStyle:'short'}) : '—';
-const label={lab3:'Арбитраж · ЛР3',lab4:'Устойчивость · ЛР4',quality:'Максимум Q',fair:'С учётом уступок',control:'Контроль',exposed:'Без восстановления',protected:'С защитой',exact:'Полный перебор',bids:'Заявки',negotiation:'Переговоры',compare:'Сравнение'};
+const label={council:'Совет агентов',lab3:'Арбитраж · ЛР3',lab4:'Устойчивость · ЛР4',quality:'Максимум Q',fair:'С учётом уступок',control:'Контроль',exposed:'Без восстановления',protected:'С защитой',exact:'Полный перебор',bids:'Заявки',negotiation:'Переговоры',compare:'Сравнение'};
 const ranks=['Рекрут','Страж','Рыцарь','Герой','Легенда','Властелин','Божество','Титан'];
 const resultStatus={ready:'Состав найден',infeasible:'Ограничения несовместимы',not_found:'Состав не найден'};
-const headers={
+const headers={discussion:'Реплика совета',
   package:'Предложенные замены',decision:'Решение арбитра',retry:'Повторный запрос',reserve:'Резерв по снимку',
   restore:'Замены восстановлены',reserved_pick:'Назначение без ответа агента',
   search:'Начало перебора',request:'Запрос заявки',bid:'Заявка',counter:'Условная уступка',
@@ -62,7 +62,7 @@ async function api(path,method='GET',body) {
 const roomPath=(suffix='')=>'rooms/'+room.id+(suffix?'/'+suffix:'');
 function installRun(value) {
   run=value;
-  pickedMethod=(run?.results.find(r=>['fair','protected','exact'].includes(r.method)&&r.status==='ready')??
+  pickedMethod=run?.settings.method==='council'?'council':(run?.results.find(r=>['fair','protected','exact'].includes(r.method)&&r.status==='ready')??
     run?.results.find(r=>r.status==='ready')??run?.results[0])?.method??'exact';
   pickedOption=0;
   eventStep=-1;
@@ -75,6 +75,10 @@ async function refresh(repaint=true) {
     const next=await api('rooms/'+id);
     if (id!==session?.id) return;
     room=next;
+    if(repaint&&tab==='council'&&!councilBusy&&previous?.summaries[0]?.id!==next.summaries[0]?.id&&next.summaries[0]?.settings.method==='council'){
+      const latest=await api(roomPath('runs/'+next.summaries[0].id));
+      if(id===room.id)installRun(latest);
+    }
     if (repaint && (!previous || previous.revision!==room.revision ||
        previous.summaries[0]?.id!==room.summaries[0]?.id)) {
       if (!dialog.open) render();
@@ -93,7 +97,7 @@ async function mutate(action,method,data) {
 }
 async function createRoom(board,scenario) {
   const opened=await api('rooms','POST',{board,scenario});
-  room=opened;
+  note='';liveCouncil=null;room=opened;
   saveSession({id:opened.id,token:opened.token},true);
   installRun(null);
   tab='draft';
@@ -166,6 +170,7 @@ function recommendations() {
        ${lastest&&canConfirm(x.player)&&!room.board.players.find(p=>p.id===x.player)?.locked?`<button class="iconButton" data-action="confirm" data-id="${x.player}" title="Закрепить ${esc(hero(x.hero).name)}" aria-label="Закрепить ${esc(hero(x.hero).name)}">✓</button>`:'<span></span>'}
        </div>`).join('')}</div>
      <div class="scoreLabels"><span>Мета ${round(Q.M)}</span><span>Синергия ${round(Q.S)}</span><span>Противодействие ${round(Q.K)}</span><span>Дефицит ${round(Q.D)}</span></div>
+     ${result.method==='council'?`<div class="strategy"><strong>План игры</strong><p>${esc(plan.strategy||'Капитан не дал пояснения. Смотрите оценки и заявки в журнале.')}</p>${plan.risk?`<strong>Риск</strong><p>${esc(plan.risk)}</p>`:''}<small>Бонус заявок +${round(plan.bonus??0,3)}. Порядок может изменить капитан.</small></div>`:''}
      <details><summary>Почему этот состав</summary>
        <p>Средняя личная оценка ${round(Q.mean)}. Минимальная ${round(Q.minimum)}. ${run.data.inputs?.scoringVersion===3?'Вес личных оценок 35%, меты 30%, синергии 15% и противодействия 20%. Дефицит функций вычитается отдельно.':run.data.inputs?.scoringVersion===2?'Вес личных оценок 40%, меты 30%, синергии и противодействия по 15%. Дефицит функций вычитается отдельно.':''}</p>
        <p>Снимок OpenDota ${date(run.data.metaAt)} · ${rankLabel(run.data.rank)}.${run.data.requestedRank && run.data.requestedRank!==run.data.rank?' Для ранга «'+rankLabel(run.data.requestedRank)+'» нет выборки OpenDota.' : ''} Есть данные для ${Q.coverage.meta} из ${Q.coverage.heroes} героев. Синергия: ${Q.coverage.synergy} экспертных пар и ${Q.coverage.tagsSynergy??0} пар по игровым функциям из ${Q.coverage.synergyTotal}. Противодействие: ${Q.coverage.opponent} из ${Q.coverage.opponentTotal} пар с основанием, из них OpenDota — ${Q.coverage.opponentLive}.</p>
@@ -188,7 +193,7 @@ function recommendations() {
      <div class="metricGrid">
        <div class="metric"><b>${result.metrics.rounds}</b><span>раунды</span></div>
        <div class="metric"><b>${result.metrics.messages}</b><span>сообщения</span></div>
-       <div class="metric"><b>${round(result.metrics.elapsedMs,1)} мс</b><span>расчёт</span></div>
+       <div class="metric"><b>${result.metrics.elapsedMs>=1000?round(result.metrics.elapsedMs/1000,1)+' с':round(result.metrics.elapsedMs,1)+' мс'}</b><span>расчёт</span></div>
      </div>
      ${run.data.unavailableMatchups?.length?`<p class="caption">OpenDota не вернул матчи против ${run.data.unavailableMatchups.map(id=>esc(hero(id).name)).join(', ')}. Использована доступная оценка.</p>`:''}
      <div class="dataRow"><span class="caption out">Снимок драфта v${run.revision}</span><button class="button small" data-action="trace">Журнал агентов →</button></div>
@@ -212,6 +217,7 @@ function draft() {
 }
 function eventText(e) {
   const board=run.snapshot;
+  if(e.type==='discussion')return {actors:speaker(e.from,board),hint:e.message};
   const actors=e.to ? nameOf(e.from,board)+' → '+nameOf(e.to,board) : e.player?nameOf(e.player,board):nameOf(e.from,board);
   const h=e.pick ? hero(e.pick.hero).name+' · позиция '+e.pick.role : '';
   const hint=e.type==='decline'&&e.player?'Пустой список после проверки ограничений':e.type==='decision'?'Вариант '+(e.option+1)+' · Q '+round(e.score,4)+' · уступка '+round(e.maxLoss,4)+' · итог '+round(e.objective,4):
@@ -294,6 +300,78 @@ workspace.addEventListener('change',e=>{
   if(e.target.id==='trialPlayer') trialPlayer=e.target.value;
 });
 
+let liveCouncil=null, councilBusy=false, note='',polling=false;
+function speaker(id,board){
+  if(id==='captain')return 'Капитан';
+  if(id==='analyst')return 'Аналитик';
+  if(id==='coach')return 'Вы / команда';
+  const p=board.players[Number(id.slice(4))-1];
+  return p?[...new Set([roleName(p.preferred),p.name])].join(' / '):'Игрок';
+}
+function thread(events,board){
+  return events.map(e=>`<article class="speech" data-source="${esc(e.model)}">
+    <strong>${esc(speaker(e.from,board))}</strong><small>${esc(({error:'Сбой',rules:'По правилам',user:'Пожелание'})[e.model]??e.model)}</small>
+    <p>${esc(e.message)}</p>${e.picks?.length?`<b>${e.picks.map(esc).join(' / ')}</b>`:''}</article>`).join('');
+}
+function councilView(){
+  const previous=run?.settings.method==='council'?run.results[0]:null;
+  const running=!!liveCouncil||councilBusy;
+  const board=running?room.board:previous?run.snapshot:room.board;
+  const events=liveCouncil?.events??(running?[]:previous?.trace??[]);
+  const m=previous?.metrics;
+  const summary=running?(liveCouncil?.stage??'Подключение к Kilo…'):!m?'Обсуждение ещё не началось':
+    !m.requests?'Нет допустимого состава':!m.responses?'API недоступен. Показан расчёт по правилам.':
+    `Ответы модели ${m.responses} из ${m.requests} / ${m.tokens} токенов${m.errors?' / часть заявок по правилам':''}`;
+  return `<div class="council">
+    <section class="roster"><h2>Состав</h2>
+      ${room.board.players.map(p=>`<button data-action="player" data-id="${esc(p.id)}" ${disabled(!canEdit(p.id)||running)}>
+        <span>${p.preferred}</span><strong>${esc(p.name)}</strong><small>${esc(p.wish||'Задать пожелание')}</small></button>`).join('')}
+      <h3>Соперники</h3><div class="opponents">${room.board.enemies.map(id=>badge(id)).join('')||'Пики неизвестны'}</div>
+      <button class="button small" data-action="back-board">Изменить драфт</button>
+    </section>
+    <section class="conversation">
+      <header><h2>Переговоры</h2><p class="caption">${esc(summary)}</p></header>
+      <div class="thread" role="log" aria-live="polite">${thread(events,board)||`<div class="quiet"><h3>${running?'Аналитик изучает пики…':'Как хотите сыграть?'}</h3>
+      <p>${running?'Здесь появятся ответы агентов.':'Задайте общий план ниже. У каждого игрока можно отдельно указать любимых героев и стиль игры.'}</p></div>`}</div>
+      ${owner()?`<div class="composer"><textarea id="coach-note" maxlength="500" rows="2" aria-label="План команды" placeholder="Например, хотим давить с первых минут и быстро снести вышки">${esc(note)}</textarea>
+      <div>${running?'<button class="button small" data-action="cancel-council">Остановить</button>':''}
+      <button class="button primary" data-action="dispatch" ${disabled((pending&&!running)||liveCouncil?.stage==='Решение капитана')}>${running?'Уточнить план':previous?'Обсудить заново':'Обсудить драфт'}</button></div>
+      <small>Бесплатный Kilo получит пики, оценки и текст пожеланий. Не вводите личные данные. Текст виден всей комнате.</small></div>`:'<p>Обсуждение запускает владелец комнаты.</p>'}
+    </section>
+    <div class="outcome">${previous&&!running?recommendations():`<h2>Решение капитана</h2><p class="sub">${running?'Капитан ждёт заявки игроков.':'После переговоров здесь появятся до трёх составов с планом игры и рисками.'}</p>
+    <h3>Заявки по позициям</h3>${board.players.map((p,i)=>`<div class="bidline"><span>${esc(roleName(p.preferred))}</span><strong>${esc(events.findLast(e=>e.from==='seat'+(i+1)&&e.picks?.length)?.picks[0]??'—')}</strong></div>`).join('')}`}</div>
+  </div>`;
+}
+workspace.addEventListener('input',e=>{if(e.target.id==='coach-note')note=e.target.value;});
+async function updateCouncil(){
+  if(!room||polling||tab!=='council')return;
+  const id=room.id;
+  polling=true;
+  try{
+    const live=await api(roomPath('council'));
+    if(room.id!==id||tab!=='council')return;
+    if(liveCouncil&&!live&&!councilBusy){
+      await refresh(false);
+      const entry=room.summaries.find(s=>s.settings.method==='council');
+      if(entry&&entry.id!==run?.id)installRun(await api(roomPath('runs/'+entry.id)));
+    }
+    if(liveCouncil?.stage!==live?.stage||liveCouncil?.events.length!==live?.events.length){
+      liveCouncil=live;render();
+    }
+  }catch{notice('Нет соединения с комнатой.',true);}
+  finally{polling=false;}
+}
+setInterval(updateCouncil,1200);
+async function dispatch(){
+  if(liveCouncil||councilBusy){
+    await mutate('council','POST',{note});note='';render();await updateCouncil();return;
+  }
+  if(pending)return;
+  const message=note;note='';councilBusy=true;
+  try{await requestRun({method:'council',note:message,live:false});}
+  finally{councilBusy=false;liveCouncil=null;render();}
+}
+
 function render() {
   if (!room) return;
   $('#loading').hidden=true;
@@ -302,8 +380,16 @@ function render() {
   $('#start-run').disabled=pending;
   $('#start-run').textContent=pending?'Расчёт…':'▶  Оценить драфт';
   $$('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  const focused=document.activeElement?.id==='coach-note';
+  const cursor=focused?[$('#coach-note').selectionStart,$('#coach-note').selectionEnd]:null;
+  const oldThread=$('.thread');
+  const pin=!oldThread||oldThread.scrollHeight-oldThread.scrollTop-oldThread.clientHeight<50;
+  $('.intro').hidden=tab==='council';
+  $('.tabs').classList.toggle('council-open',tab==='council');
   const oldTimeline=$('.timeline')?.scrollTop??0;
-  workspace.innerHTML=tab==='draft'?draft():tab==='agents'?network():tab==='labs'?labs():historyView();
+  workspace.innerHTML=tab==='draft'?draft():tab==='agents'?network():tab==='labs'?labs():tab==='council'?councilView():historyView();
+  if($('.thread'))$('.thread').scrollTop=pin?$('.thread').scrollHeight:oldThread.scrollTop;
+  if(focused&&$('#coach-note')){$('#coach-note').focus({preventScroll:true});$('#coach-note').setSelectionRange(...cursor);}
   if ($('.timeline')) {
     $('.timeline').scrollTop=oldTimeline;
     if (eventStep>=0) $('.event.active')?.scrollIntoView({block:'nearest'});
@@ -397,6 +483,7 @@ function draftPlayer(preset) {
   modal(ex?'Профиль игрока':'Добавить игрока',`
     <div class="fields2"><label class="field"><span>Имя в комнате</span><input id="profile-name" maxlength="40" value="${esc(player.name)}"></label>
     <label class="field"><span>Желаемая позиция</span><select id="preferred">${roleOptions(player.preferred)}</select></label></div>
+    <label class="field"><span>Пожелания для совета агентов</span><textarea id="wish" rows="2" maxlength="350" placeholder="Например, хочу активного мидера с контролем">${esc(player.wish)}</textarea></label>
     <div class="field"><span>Допустимые позиции</span><div class="chips">${catalog.positions.map(r=>`<label class="checkline"><input type="checkbox" value="${r.id}" data-role-option ${checked(player.roles.includes(r.id))}>${r.id} · ${esc(r.short)}</label>`).join('')}</div></div>
     <div class="fields2"><label class="field"><span>Минимальная личная оценка</span><input id="floor" type="number" min="0" max="1" step="0.01" value="${player.floor??''}" placeholder="Без ограничения"></label>
     <label class="field"><span>При уступке в переговорах нужна функция</span><select id="trade-need"><option value="">Без условия</option>
@@ -453,6 +540,7 @@ function draftPlayer(preset) {
     player.name=$('#profile-name').value;
     player.preferred=+$('#preferred').value;
     player.roles=[...new Set([player.preferred,...$$('[data-role-option]:checked',dialog).map(b=>+b.value)])];
+    player.wish=$('#wish').value;
     player.poolOnly=$('#pool-only').checked;
     player.floor=$('#floor').value===''?null:Number($('#floor').value);
     player.tradeNeed=$('#trade-need').value||null;
@@ -593,6 +681,8 @@ function csv() {
   download('draft-results.csv',[header.join(','),...lines].join('\n'),'text/csv;charset=utf-8');
 }
 const actions={
+  dispatch,'cancel-council':()=>mutate('council','POST',{cancel:true}),
+  'back-board':()=>{$('[data-tab=draft]').click();},
   samples:scenariosDialog,
   study:b=>requestRun({method:b.dataset.id,fault:b.dataset.id==='lab4'?$('#trialFault').value:'none',
     faultPlayer:$('#trialPlayer').value,live:false}),
@@ -626,7 +716,7 @@ workspace.addEventListener('click',async e=>{
   try{await actions[b.dataset.action](b);}catch(error){notice(error.message,true);}
 });
 $('.tabs').addEventListener('click',e=>{
-  if(e.target.matches('[data-tab]')){tab=e.target.dataset.tab;render();}
+  if(e.target.matches('[data-tab]')){tab=e.target.dataset.tab;history.replaceState(null,'',location.pathname+location.search+(tab==='council'?'#council':''));render();if(tab==='council')updateCouncil();}
 });
 $('#new-room').onclick=newRoom;
 $('#scenario-btn').onclick=()=>room&&scenariosDialog();
@@ -652,6 +742,7 @@ async function boot(){
     await createRoom();
     await requestRun({method:'lab3'});
   }
+  if(url.hash==='#council') $('[data-tab=council]').click();
   setInterval(()=>refresh().catch(()=>{}),2500);
 }
 boot().catch(e=>{$('#loading').textContent='Не удалось открыть приложение. '+e.message;notice(e.message,true);});

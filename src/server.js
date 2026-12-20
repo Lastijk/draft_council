@@ -1,3 +1,4 @@
+import {discussion,discuss,makeCouncilClient} from './council.js';
 import {arbitrate,comparisons,trials} from './arbitration.js';
 import { createServer } from 'node:http';
 import { createHash, randomBytes } from 'node:crypto';
@@ -17,7 +18,7 @@ const token=()=>randomBytes(24).toString('base64url');
 const createId=()=>randomBytes(9).toString('hex');
 const sourceMeta=JSON.parse(readFileSync(new URL('../data/meta.json',import.meta.url)));
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
-const assetFiles={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/mark.svg':'mark.svg'};
+const assetFiles={'/council.css':'council.css','/':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/mark.svg':'mark.svg'};
 const types={'html':'text/html; charset=utf-8','js':'text/javascript; charset=utf-8','css':'text/css; charset=utf-8','svg':'image/svg+xml'};
 function response(res,status,value) {
   res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
@@ -53,7 +54,7 @@ function checkedRevision(body,room) {
   if (body.revision!==room.revision) fail(409,'Доска уже изменилась. Загружена новая версия, повторите действие.');
 }
 
-export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provider,guide,
+export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provider,guide,councilClient=makeCouncilClient(),
   positionMetaFile=process.env.POSITION_META_FILE}={}) {
   const positionMeta=loadPositionMeta(positionMetaFile);
   if (dbFile!==':memory:') mkdirSync(dirname(resolve(dbFile)),{recursive:true});
@@ -74,6 +75,7 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
   });
   provider ??= opendota({key:process.env.OPENDOTA_API_KEY});
   guide=guide===undefined ? makeGuide(process.env) : guide;
+  const sessions=new Map();
   const busy=new Set();
   const importLimits=new Map();
   const get=id=>{
@@ -136,6 +138,11 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
       const first=get(roomId);
       const access=authorize(req,first);
       if (method==='GET' && !action) { response(res,200,report(first,access)); return; }
+      if(action==='council' && method==='GET'){
+        const active=sessions.get(roomId);
+        response(res,200,active?{stage:active.stage,events:active.events,revision:active.revision}:null);
+        return;
+      }
       const poolId=/^pool\/([a-z0-9]{1,22})$/.exec(action)?.[1];
       if (method==='GET' && poolId) {
         requirePlayer(access,poolId);
@@ -166,12 +173,26 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
         writeSource.run('opendota',JSON.stringify({catalog,meta}));
         response(res,200,{provider:{metaAt:meta.fetchedAt,metaSource:meta.source},heroes:catalog}); return;
       }
+      if(action==='council' && method==='POST'){
+        requireOwner(access);
+        const active=sessions.get(roomId);
+        if(!active) fail(409,'Обсуждение завершено.');
+        if(body.cancel===true) active.controller.abort();
+        else {
+          checkedRevision(body,first);
+          if(active.revision!==first.revision || active.stage==='Решение капитана') fail(409,'Запустите обсуждение заново с новым пожеланием.');
+          if(!active.add(body.note)) fail(400,'Пустое сообщение или достигнут лимит реплик.');
+        }
+        response(res,200,{ok:true});return;
+      }
       if (action==='runs' && method==='POST') {
         checkedRevision(body,first);
         if (busy.has(roomId)) fail(409,'Для этой комнаты уже идёт расчёт.');
         const method=body.method ?? 'compare';
+        const council=method==='council';
+        if(council) requireOwner(access);
         const study=typeof method==='string' && Object.hasOwn(comparisons,method);
-        if (!study && ![...modes,'compare'].includes(method)) fail(400,'Неизвестный способ подбора.');
+        if (!council && !study && ![...modes,'compare'].includes(method)) fail(400,'Неизвестный способ подбора.');
         const fault=method==='lab3'?'none':body.fault ?? 'none';
         if (!(method==='lab4'?trials:faults).includes(fault)) fail(400,'Неизвестный тип сбоя.');
         if (study && body.llm===true) fail(400,'Эксперименты проводятся без LLM.');
@@ -179,6 +200,12 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
         const faultPlayer=body.faultPlayer ?? first.board.players[0].id;
         if (!first.board.players.some(p=>p.id===faultPlayer)) fail(400,'Игрок для сбоя не найден.');
         const settings={method,fault,faultPlayer,recover:body.recover===true,llm:body.llm===true,live:body.live!==false};
+        const session=council?discussion(body.note):null;
+        if(session){
+          settings.llm=true; settings.live=false; settings.fault='none';
+          session.revision=first.revision;
+          sessions.set(roomId,session);
+        }
         const frozenCatalog=catalog, frozenMeta={...meta,positions:positionMeta};
         busy.add(roomId);
         try {
@@ -186,8 +213,9 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
           const actual=settings.live ? await provider.matchups(first.board.enemies,frozenCatalog) : {byHero:{},warnings:[]};
           const ctx=prepare(first.board,frozenCatalog,frozenMeta,actual.byHero);
           const modeList=study?comparisons[method]:method==='compare' ? modes : [method];
-          const results=[];
-          for (const m of modeList) results.push(study?arbitrate(ctx,m,{...settings,revision:first.revision}):await run(ctx,m,{...settings,revision:first.revision,guide:settings.llm ? guide : null}));
+          const results=council?await discuss(ctx,councilClient,session):[];
+          if(session?.controller.signal.aborted) fail(409,'Обсуждение остановлено.');
+          if(!council) for (const m of modeList) results.push(study?arbitrate(ctx,m,{...settings,revision:first.revision}):await run(ctx,m,{...settings,revision:first.revision,guide:settings.llm ? guide : null}));
           const involved=new Set([...first.board.enemies,...first.board.allies.map(x=>x.hero),...Object.values(ctx.lists).flatMap(xs=>xs.map(x=>x.hero))]);
           const payload={id:createId(), revision:first.revision, startedAt, settings, snapshot:first.board,
             data:{metaSource:ctx.metaSource,metaAt:ctx.metaAt,unavailableMatchups:actual.warnings,
@@ -206,7 +234,7 @@ export function createApp({dbFile=process.env.DB_FILE||'var/draft.sqlite',provid
             write(room);
           });
           response(res,201,payload); return;
-        } finally { busy.delete(roomId); }
+        } finally { sessions.delete(roomId); busy.delete(roomId); }
       }
       if (action==='profile' && method==='POST') {
         checkedRevision(body,first); requirePlayer(access,body.player);
