@@ -36,6 +36,13 @@ test('room permissions, live import boundary, revision checks and durable replay
     assert.equal(created.status,201);
     const room='rooms/'+created.body.id,owner=created.body.token;
     let board=created.body.board;
+    const study=await client(room+'/runs','POST',{revision:0,method:'lab4',fault:'offline',live:false},owner);
+    assert.equal(study.status,201);
+    assert.deepEqual(study.body.results.map(r=>r.method),['control','exposed','protected']);
+    assert.equal(study.body.results[1].plan,null);
+    assert.deepEqual(study.body.results[2].plan,study.body.results[0].plan);
+    assert.equal((await client(room+'/runs','POST',{revision:0,method:'lab4',fault:'unknown'},owner)).status,400);
+    assert.equal(matchupRequests,0);
     assert.equal((await client(room)).status,401);
     const invite=await client(room+'/invite','POST',{revision:0,player:'p1'},owner);
     assert.equal(invite.status,200);
@@ -75,6 +82,7 @@ test('room permissions, live import boundary, revision checks and durable replay
     assert.deepEqual(confirm.body.board.players[0].locked,{hero:chosen.hero,role:chosen.role});
     await stop();
     base=await start();
+    assert.deepEqual((await client(room+'/runs/'+study.body.id,'GET',undefined,owner)).body.results,study.body.results);
     const replay=await client(room+'/runs/'+r.body.id,'GET',undefined,owner);
     assert.equal(replay.status,200);
     assert.deepEqual(replay.body.results,r.body.results);

@@ -3,10 +3,12 @@ const $$=(selector,parent=document)=>[...parent.querySelectorAll(selector)];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const round=(n,d=2)=>Number(n).toFixed(d).replace('.',',');
 const date=(s,withTime=false)=>s ? new Date(s).toLocaleString('ru-RU',withTime ? {dateStyle:'short',timeStyle:'short'} : {dateStyle:'short'}) : '—';
-const label={exact:'Полный перебор',bids:'Заявки',negotiation:'Переговоры',compare:'Сравнение'};
+const label={lab3:'Арбитраж · ЛР3',lab4:'Устойчивость · ЛР4',quality:'Максимум Q',fair:'С учётом уступок',control:'Контроль',exposed:'Без восстановления',protected:'С защитой',exact:'Полный перебор',bids:'Заявки',negotiation:'Переговоры',compare:'Сравнение'};
 const ranks=['Рекрут','Страж','Рыцарь','Герой','Легенда','Властелин','Божество','Титан'];
 const resultStatus={ready:'Состав найден',infeasible:'Ограничения несовместимы',not_found:'Состав не найден'};
 const headers={
+  package:'Предложенные замены',decision:'Решение арбитра',retry:'Повторный запрос',reserve:'Резерв по снимку',
+  restore:'Замены восстановлены',reserved_pick:'Назначение без ответа агента',
   search:'Начало перебора',request:'Запрос заявки',bid:'Заявка',counter:'Условная уступка',
   award:'Предложено назначение',accept:'Назначение принято',reject:'Назначение отклонено',decline:'Нет новой заявки',
   conflict:'Конфликт заявки',result:'Итог',timeout:'Агент не ответил',bad_bid:'Заявка отклонена',
@@ -60,7 +62,7 @@ async function api(path,method='GET',body) {
 const roomPath=(suffix='')=>'rooms/'+room.id+(suffix?'/'+suffix:'');
 function installRun(value) {
   run=value;
-  pickedMethod=(run?.results.find(r=>r.method==='exact'&&r.status==='ready')??
+  pickedMethod=(run?.results.find(r=>['fair','protected','exact'].includes(r.method)&&r.status==='ready')??
     run?.results.find(r=>r.status==='ready')??run?.results[0])?.method??'exact';
   pickedOption=0;
   eventStep=-1;
@@ -156,6 +158,9 @@ function recommendations() {
      ${variants.length>1?`<div class="resultTabs" aria-label="Варианты состава">${variants.map((x,i)=>`<button class="pill ${i===pickedOption?'active':''}" aria-pressed="${i===pickedOption}" data-action="variant" data-id="${i}">Вариант ${i+1} · ${round(x.score.Q,3)}</button>`).join('')}</div>`:''}
      ${result.metrics.variants!==undefined&&variants.length&&variants.length<3?`<p class="caption">Доступно вариантов: ${variants.length} из 3 при заданных ограничениях и полученных заявках.</p>`:''}
      ${plan?`<div class="scoreBox"><div class="score">${round(Q.Q,3)}</div><p class="sub">Балл состава Q${Number.isFinite(gap)&&result.method!=='exact'?'<br>Отставание от эталона '+round(Math.max(0,gap-Q.Q),3):''}</p></div>
+     ${plan.maxLoss!=null?`<p class="caption">Максимальная уступка ${round(plan.maxLoss,4)} · ${result.metrics.weight?'Q − 0,25 × уступка':'Q'} = ${round(plan.objective,4)}</p>
+     <p class="caption">${plan.concessions.map(x=>esc(nameOf(x.player,board))+' −'+round(x.loss,3)).join(' · ')}</p>`:''}
+     ${result.trace.some(e=>e.type==='reserve')?'<p class="status warn">Расчёт по снимку. Недоступный агент не подтвердил назначение.</p>':''}
      <div class="resultRows">${[...plan.picks].sort((a,b)=>a.role-b.role).map(x=>`<div class="resultRow">
        <strong class="index">${x.role}</strong><strong title="${esc(nameOf(x.player,board))}">${esc(nameOf(x.player,board))}</strong>${badge(x.hero)}<span class="utility" title="Личная полезность">${round(x.personal.value)}</span>
        ${lastest&&canConfirm(x.player)&&!room.board.players.find(p=>p.id===x.player)?.locked?`<button class="iconButton" data-action="confirm" data-id="${x.player}" title="Закрепить ${esc(hero(x.hero).name)}" aria-label="Закрепить ${esc(hero(x.hero).name)}">✓</button>`:'<span></span>'}
@@ -209,10 +214,16 @@ function eventText(e) {
   const board=run.snapshot;
   const actors=e.to ? nameOf(e.from,board)+' → '+nameOf(e.to,board) : e.player?nameOf(e.player,board):nameOf(e.from,board);
   const h=e.pick ? hero(e.pick.hero).name+' · позиция '+e.pick.role : '';
-  const hint=e.type==='result'?resultStatus[e.status]+(e.variants!==undefined?' · вариантов '+e.variants:''):
+  const hint=e.type==='decline'&&e.player?'Пустой список после проверки ограничений':e.type==='decision'?'Вариант '+(e.option+1)+' · Q '+round(e.score,4)+' · уступка '+round(e.maxLoss,4)+' · итог '+round(e.objective,4):
+    e.type==='package'?(e.reserve?'По снимку · ':'')+(e.options.map(x=>hero(x.hero).name+' ('+x.role+') −'+round(x.loss,3)+(x.need?' · '+catalog.functions[x.need]:'')).join(', ')||'Пустой список'):
+    e.type==='restore'?'Возвращено пар: '+e.count:
+    e.type==='reserve'?'Повторный запрос остался без ответа. Использован снимок предпочтений.':
+    e.type==='bid'&&e.reserve?'По снимку · '+h:
+    e.type==='bad_bid'&&e.reason==='inflated'?'Получено '+round(e.received.value,3)+' вместо '+round(e.expected.value,3):
+    e.type==='result'?resultStatus[e.status]+(e.variants!==undefined?' · вариантов '+e.variants:''):
     e.type==='request' && e.alternatives?'Запрос оставшихся вариантов': e.type==='bad_bid'?
     (e.reason==='stale'?'Версия '+e.receivedRevision+' вместо '+e.revision:'Недопустимая пара герой/позиция'):
-    e.type==='conflict' ? e.players.map(p=>nameOf(p,board)).join(' / ') :
+    e.type==='conflict' ? e.players.map(p=>nameOf(p,board)).join(' / ')+(e.sameHero?' · '+hero(e.pick.hero).name:'')+(e.sameRole?' · позиция '+e.pick.role:'') :
     e.option!==undefined?'Вариант '+(e.option+1)+' · '+h:h;
   return {actors,hint};
 }
@@ -250,6 +261,39 @@ function historyView() {
     ${run.results.map(x=>`<tr><td>${label[x.method]}</td><td>${resultStatus[x.status]}</td><td>${x.plan?round(x.plan.score.Q,3):'—'}</td><td>${round(x.metrics.elapsedMs,1)} мс</td><td>${x.metrics.messages}</td><td>${x.metrics.rounds}</td></tr>`).join('')}
     </tbody></table></div></section>`:''}</div><div class="stack">${recommendations()}</div></div>`;
 }
+const failures={none:'Без сбоя',silence:'Пропущен первый ответ',offline:'Агент недоступен',stale:'Устаревшая версия',invalid:'Неизвестная пара',inflated:'Завышение оценки',withhold:'Скрыты замены'};
+let trialFault='offline', trialPlayer='';
+function labs(){
+  const study=run?.settings.method;
+  const show=['lab3','lab4'].includes(study);
+  const number=v=>v==null?'—':round(v,4);
+  const signature=r=>JSON.stringify(r.plan?[r.plan,...r.alternatives].map(p=>p.picks.map(x=>x.key)):[]);
+  const [a,b,c]=run?.results??[];
+  const noAlternatives=show && c && run.settings.fault==='withhold' && run.data.candidateSets[run.settings.faultPlayer].length<=1;
+  const summary=!show?'':!a.plan?'В контрольном режиме нет решения. Проверьте доступные роли, пулы и пороги игроков.':
+    noAlternatives?'У выбранного агента нет замен, которые можно скрыть. Выберите другого игрока.':
+    c?[b,c].map(r=>label[r.method]+': '+(!r.plan?'нет решения':signature(a)===signature(r)?'все варианты совпали с контролем':'выдача изменилась')).join(' · '):
+    'Снижение максимальной уступки на '+number(a.metrics.maxLoss-b.metrics.maxLoss)+' при потере Q '+number(a.plan.score.Q-b.plan.score.Q)+'.';
+  return `<div class="stack">
+    <section class="panel">${heading('Эксперименты','Текущая доска · v'+room.revision+' · без сетевых запросов к статистике','<button class="button small" data-action="samples">Сценарии</button>')}
+    <div class="fields2 studies"><div><h3>ЛР3 · Разрешение конфликта</h3>
+    <p class="sub">Сравните максимум Q с арбитражем. Арбитр вычитает из Q четверть самой большой личной потери. Потеря — разница между лучшей оценкой игрока и оценкой назначенной пары.</p>
+    <p class="caption">Для примера откройте «Цена уступки» в сценариях.</p>
+    <button class="button primary" data-action="study" data-id="lab3" ${disabled(pending)}>Сравнить решения</button></div>
+    <div><h3>ЛР4 · Устойчивость</h3><p class="sub">Один и тот же арбитраж в трёх условиях. Сравните с контролем все варианты и их порядок.</p>
+    <div class="fields2"><label class="field"><span>Сбой</span><select id="trialFault">${Object.entries(failures).map(([id,title])=>`<option value="${id}" ${trialFault===id?'selected':''}>${title}</option>`).join('')}</select></label>
+    <label class="field"><span>Агент</span><select id="trialPlayer">${room.board.players.map(p=>`<option value="${esc(p.id)}" ${trialPlayer===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>
+    <button class="button primary" data-action="study" data-id="lab4" ${disabled(pending)}>Проверить защиту</button></div></div></section>
+    ${show?`<section class="panel">${heading(label[study],(current()?'Доска':'История')+' v'+run.revision+(c?' · '+failures[run.settings.fault]+' · '+nameOf(run.settings.faultPlayer,run.snapshot):''),'<button class="button small" data-action="json">Скачать JSON</button>')}
+    <div class="compareWrap"><table class="compare"><thead><tr><th>Режим</th><th>Варианты</th><th>Q</th><th>Мин. оценка</th><th>Макс. уступка</th><th>Конфликты</th><th>Сообщения</th><th>Восстановления</th></tr></thead>
+    <tbody>${run.results.map(r=>`<tr><td><button class="pill ${r.method===pickedMethod?'active':''}" data-action="method" data-id="${r.method}">${label[r.method]}</button></td><td>${r.metrics.variants}</td><td>${number(r.plan?.score.Q)}</td><td>${number(r.metrics.minimum)}</td><td>${number(r.metrics.maxLoss)}</td><td>${r.metrics.conflicts}</td><td>${r.metrics.messages}</td><td>${r.metrics.fallbacks}</td></tr>`).join('')}</tbody></table></div>
+    <p>${summary}</p><button class="button small" data-action="trace">Журнал · ${label[pickedMethod]} →</button></section>${recommendations()}`:''}</div>`;
+}
+workspace.addEventListener('change',e=>{
+  if(e.target.id==='trialFault') trialFault=e.target.value;
+  if(e.target.id==='trialPlayer') trialPlayer=e.target.value;
+});
+
 function render() {
   if (!room) return;
   $('#loading').hidden=true;
@@ -259,7 +303,7 @@ function render() {
   $('#start-run').textContent=pending?'Расчёт…':'▶  Оценить драфт';
   $$('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   const oldTimeline=$('.timeline')?.scrollTop??0;
-  workspace.innerHTML=tab==='draft'?draft():tab==='agents'?network():historyView();
+  workspace.innerHTML=tab==='draft'?draft():tab==='agents'?network():tab==='labs'?labs():historyView();
   if ($('.timeline')) {
     $('.timeline').scrollTop=oldTimeline;
     if (eventStep>=0) $('.event.active')?.scrollIntoView({block:'nearest'});
@@ -473,19 +517,23 @@ function configuration() {
 }
 function chooseRun() {
   modal('Оценка драфта',`
-    ${[['compare','Сравнить три режима','Один снимок и одна формула Q'],['exact','Полный перебор','Эталон среди заданных пар'],['bids','Обмен заявками','Координатор запрашивает замены при конфликте'],['negotiation','Переговоры','Агенты предлагают условные уступки']].map(([id,title,description])=>
-      `<label class="methodChoice"><input name="method" type="radio" value="${id}" ${checked(id==='compare')}><span><strong>${title}</strong><small>${description}</small></span></label>`).join('')}
+    ${[['lab3','Арбитраж','Сравнить максимум Q с подбором, учитывающим уступку каждого игрока'],['compare','Сравнить три режима','Полный перебор, заявки и переговоры'],['exact','Полный перебор','Эталон среди заданных пар'],['bids','Обмен заявками','Координатор запрашивает замены при конфликте'],['negotiation','Переговоры','Агенты предлагают условные уступки']].map(([id,title,description])=>
+      `<label class="methodChoice"><input name="method" type="radio" value="${id}" ${checked(id==='lab3')}><span><strong>${title}</strong><small>${description}</small></span></label>`).join('')}
     <label class="checkline"><input type="checkbox" id="live-matchups" checked>Загрузить статистику против текущих вражеских героев</label>
-    <label class="checkline"><input type="checkbox" id="llm" ${disabled(!catalog.provider.llm)}>Языковая модель для заявок${catalog.provider.llm?'':' (нужны настройки сервера)'}</label>
+    <div id="legacy-options" hidden><label class="checkline"><input type="checkbox" id="llm" ${disabled(!catalog.provider.llm)}>Языковая модель для заявок${catalog.provider.llm?'':' (нужны настройки сервера)'}</label>
     <details><summary>Проверка сбоев</summary>
       <div class="fields2"><label class="field"><span>Сбой в первом раунде</span><select id="fault">
         <option value="none">Выключен</option><option value="silence">Нет ответа</option><option value="stale">Старая версия заявки</option><option value="invalid">Недопустимая заявка</option>
       </select></label><label class="field"><span>Агент</span><select id="fault-player">${room.board.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label></div>
       <label class="checkline"><input type="checkbox" id="recover" checked>Повторно запросить заявку по обычным правилам</label>
-    </details>`,'<button class="button primary" data-launch>Запустить</button>');
+    </details></div>`,'<button class="button primary" data-launch>Запустить</button>');
+  for(const radio of $$('input[name=method]',dialog)){
+    radio.onchange=()=>{$('#legacy-options').hidden=radio.value==='lab3';};
+  }
   commit('[data-launch]',async()=>{
     const options={method:$('input[name=method]:checked').value,llm:$('#llm').checked,live:$('#live-matchups').checked,
       fault:$('#fault').value,faultPlayer:$('#fault-player').value,recover:$('#recover').checked};
+    if(options.method==='lab3') Object.assign(options,{fault:'none',llm:false,recover:false});
     dialog.close();await requestRun(options);
   });
 }
@@ -498,7 +546,9 @@ function scenariosDialog() {
     const b=e.target.closest('[data-scenario]');if(!b)return;
     b.disabled=true;
     try {
+      const study=tab==='labs';
       await createRoom(undefined,b.dataset.scenario);
+      if(study){tab='labs';render();}
       dialog.close();notice('Сценарий открыт.');
     } catch(e){dialogError(e);}
     finally{b.disabled=false;}
@@ -537,12 +587,15 @@ function newRoom() {
   });
 }
 function csv() {
-  const header=['run','revision','method','status','q','ms','rounds','messages','bytes','examined','rejected','fallbacks','fault','llm','live'];
+  const header=['run','revision','method','status','q','ms','rounds','messages','bytes','examined','rejected','fallbacks','fault','llm','live','target','variants','maxLoss','minimum','objective','conflicts','timeouts','violations'];
   const lines=room.summaries.flatMap(s=>s.results.map(r=>[s.id,s.revision,r.method,r.status,r.score,r.metrics.elapsedMs,
-    r.metrics.rounds,r.metrics.messages,r.metrics.messageBytes,r.metrics.examined,r.metrics.rejected,r.metrics.fallbacks,s.settings.fault,s.settings.llm,s.settings.live].join(',')));
+    r.metrics.rounds,r.metrics.messages,r.metrics.messageBytes,r.metrics.examined,r.metrics.rejected,r.metrics.fallbacks,s.settings.fault,s.settings.llm,s.settings.live,s.settings.faultPlayer,r.metrics.variants,r.metrics.maxLoss,r.metrics.minimum,r.metrics.objective,r.metrics.conflicts,r.metrics.timeouts,r.metrics.violations].join(',')));
   download('draft-results.csv',[header.join(','),...lines].join('\n'),'text/csv;charset=utf-8');
 }
 const actions={
+  samples:scenariosDialog,
+  study:b=>requestRun({method:b.dataset.id,fault:b.dataset.id==='lab4'?$('#trialFault').value:'none',
+    faultPlayer:$('#trialPlayer').value,live:false}),
   'add-player':()=>draftPlayer(null),player:b=>draftPlayer({id:b.dataset.id}),picks:b=>editPicks(b.dataset.kind),
   settings:configuration,meta:async b=>{
     b.disabled=true;
@@ -597,7 +650,7 @@ async function boot(){
   }
   if (!room) {
     await createRoom();
-    await requestRun({method:'compare'});
+    await requestRun({method:'lab3'});
   }
   setInterval(()=>refresh().catch(()=>{}),2500);
 }

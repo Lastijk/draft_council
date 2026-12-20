@@ -156,3 +156,12 @@ input[type=checkbox],input[type=radio] { accent-color:var(--lime);width:15px;hei
 .graphEdge.active { color:var(--lime) }
 .rolePools { gap:7px }
 .rolePools .chips { margin-top:3px }
+
+.studies {gap:16px}
+.studies>div {display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--border);border-radius:12px;min-width:0}
+.studies :is(h3,p){margin:0}
+.studies .fields2 {width:100%}
+.studies :is(select,label){width:100%;min-width:0}
+.studies .button {margin-top:auto}
+.stack,.compareWrap {min-width:0}
+@media(max-width:850px){.studies{grid-template-columns:1fr}}

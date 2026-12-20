@@ -231,10 +231,10 @@ export function isLegal(picks, ctx) {
 
 function compare(a,b) {
   if (!b) return 1;
-  return a.score.Q-b.score.Q || a.score.minimum-b.score.minimum || a.score.mean-b.score.mean;
+  return a.rank-b.rank || a.score.Q-b.score.Q || a.score.minimum-b.score.minimum || a.score.mean-b.score.mean;
 }
 
-export function search(ctx, lists=ctx.lists, accepts=()=>true, limit=1, focus=null) {
+export function search(ctx, lists=ctx.lists, accepts=()=>true, limit=1, focus=null, rank=score=>score.Q) {
   const players = ctx.board.players.map(p=>p.id).sort((a,b)=>lists[a].length-lists[b].length || a.localeCompare(b));
   const best=[], byHeroes=[], byFocus=[];
   let visited=0;
@@ -258,6 +258,7 @@ export function search(ctx, lists=ctx.lists, accepts=()=>true, limit=1, focus=nu
       const signature=ordered.map(p=>p.key).join(',');
       const heroSet=[...heroes].sort((a,b)=>a-b).join(',');
       const plan={picks:ordered,score:evaluate(picks,ctx),signature,heroSet};
+      plan.rank=rank(plan.score,ordered);
       keep(best,plan,signature);
       if (limit>1) {
         keep(byHeroes,plan,heroSet);
