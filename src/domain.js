@@ -36,7 +36,7 @@ export function cleanBoard(body, catalog) {
     need(floor === null || finiteUnit(floor),'Порог личной оценки должен быть от 0 до 1.');
     const tradeNeed=Object.hasOwn(functions,p.tradeNeed) ? p.tradeNeed : null;
     return {id:p.id, name:(typeof p.name === 'string' ? p.name.trim().slice(0,40) : '') || 'Игрок',
-      preferred, roles:allowedRoles, pool, poolOnly, comfort, locked, floor, tradeNeed};
+      wish:typeof p.wish==='string'?p.wish.trim().slice(0,350):'', preferred, roles:allowedRoles, pool, poolOnly, comfort, locked, floor, tradeNeed};
   });
   need(unique(players.map(p=>p.id)).length === players.length, 'Игроки не могут повторяться.');
   const enemies = heroList(body.enemies, 5), bans = heroList(body.bans, 24);
